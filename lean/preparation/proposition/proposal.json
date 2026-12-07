@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation of length $n$ lists $1,\\ldots,n$ exactly once each.",
+      "id": "permutation-domain",
+      "lean_fragment": "  {word | word.Perm (List.range' 1 n) ∧ ∀ pattern ∈ patterns, ¬ occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It contains a classical pattern if it has a subsequence of the same length and relative order. It avoids the pattern if it contains no such subsequence.",
+      "id": "classical-occurrence",
+      "lean_fragment": "def EggeFishburnTenTwelve.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ word) ∧\n    (pattern.map value).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $\\pi$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ such that $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn-condition",
+      "lean_fragment": "def EggeFishburnTenTwelve.isFishburn (word : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < word.length →\n    ¬ (word.getD i 0 = word.getD j 0 + 1 ∧\n      word.getD j 0 + 1 < word.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n(231,4123)$ be the set of all permutations of length $n$ avoiding both $231$ and $4123$.",
+      "id": "classical-class",
+      "lean_fragment": "def EggeFishburnTenTwelve.classicalAvoiders\n    (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ ∀ pattern ∈ patterns, ¬ occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_n(1243,3124)$ be the set of Fishburn permutations of length $n$ avoiding both $1243$ and $3124$.",
+      "id": "fishburn-class",
+      "lean_fragment": "def EggeFishburnTenTwelve.fishburnAvoiders\n    (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ isFishburn word ∧\n    ∀ pattern ∈ patterns, ¬ occurs pattern word}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge0$, Egge conjectures that\n$$|F_n(1243,3124)|=|S_n(231,4123)|.$$",
+      "id": "cardinality-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  open EggeFishburnTenTwelve in\n  ∀ n : ℕ,\n    (fishburnAvoiders n [[1, 2, 4, 3], [3, 1, 2, 4]]).ncard =\n      (classicalAvoiders n [[2, 3, 1], [4, 1, 2, 3]]).ncard",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79ad73545fe926c971b87a13d2e9dd5ca9fe3081",
+  "reading": {
+    "en": {
+      "contribution": "The closed Lean proposition fixes both sets and their finite cardinality comparison at every natural length, including the empty permutation.",
+      "credit": "Eric S. Egge posed Conjecture 10.12 in 2022 and reports checks through length 15. Baxter and Pudwell, Proposition 14, established a bijection involving the classical class. TrureTuring later formalized the complete conjecture as FishburnTenTwelve.result.",
+      "motivation": "Egge §10 asks whether a Fishburn class defined by two classical exclusions has the same size at each length as the classical class studied by Baxter and Pudwell.",
+      "statement": "A permutation of length $n$ lists $1,\\ldots,n$ exactly once each. It contains a classical pattern if it has a subsequence of the same length and relative order. It avoids the pattern if it contains no such subsequence. A permutation $\\pi$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ such that $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nLet $F_n(1243,3124)$ be the set of Fishburn permutations of length $n$ avoiding both $1243$ and $3124$. Let $S_n(231,4123)$ be the set of all permutations of length $n$ avoiding both $231$ and $4123$.\n\nFor every integer $n\\ge0$, Egge conjectures that\n$$|F_n(1243,3124)|=|S_n(231,4123)|.$$",
+      "title": "Egge’s Conjecture 10.12 on Fishburn permutations avoiding 1243 and 3124"
+    },
+    "zh": {
+      "contribution": "Lean 闭命题固定两类置换及其有限基数等式，涵盖每个自然数长度，包括长度零的空置换。",
+      "credit": "Eric S. Egge 于 2022 年提出猜想 10.12，并报告核验到长度 15。Baxter 与 Pudwell 的命题 14 给出涉及右侧经典类的双射。TrureTuring 后以 FishburnTenTwelve.result 形式化证明完整猜想。",
+      "motivation": "Egge 在第 10 节询问，同时避免两个经典模式的 Fishburn 置换类，是否在每个长度都与 Baxter 和 Pudwell 研究的经典置换类等势。",
+      "statement": "长为 $n$ 的置换是 $1,\\ldots,n$ 各出现一次的排列。若置换存在一个与某经典模式等长且相对大小次序相同的子序列，则包含该模式。若不存在这样的子序列，则避免该模式。若不存在满足 $1\\le i<i+1<j\\le n$ 且 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标 $i,j$，则 $\\pi$ 是 Fishburn 置换。\n\n记 $F_n(1243,3124)$ 为同时避免 $1243$ 和 $3124$ 的长为 $n$ 的 Fishburn 置换集合。记 $S_n(231,4123)$ 为同时避免 $231$ 和 $4123$ 的所有长为 $n$ 的置换集合。\n\nEgge 猜想对每个整数 $n\\ge0$ 都有\n$$|F_n(1243,3124)|=|S_n(231,4123)|.$$",
+      "title": "Egge 猜想 10.12：避免 1243 和 3124 的 Fishburn 置换"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-234235-C94E-EggeFishburnConjecture1012",
+  "review_scope": {
+    "boundary_cases": "At zero both classes are {[]} with cardinality 1. The Fishburn index bounds exclude triples for lengths below 3. Classical pattern occurrence is impossible below its length (3 or 4 here).",
+    "correspondence": {
+      "conclusion": "For every n the finite cardinalities of the classes for 1243 and 3124 on the Fishburn side and 231 and 4123 on the classical side are equal.",
+      "correspondence": "Each attached excerpt quotes the frozen README.md manuscript exactly and is paired with a contiguous fragment of Target.lean. The audit compares the frozen wording with the published conjecture and definitions.",
+      "definitions": "List.Perm (List.range' 1 n) is the one-line permutation domain. For each actual pattern, a strictly increasing assignment of all its ranks followed by List.Sublist is equivalent to the relative-order subsequence criterion. The Fishburn predicate encodes the adjacent positions and consecutive values with bounded zero-based indices. Sₙ and Fₙ are the two avoidance sets.",
+      "hypotheses": "The length ranges over all naturals. The two list membership predicates enforce every classical exclusion, with the Fishburn predicate required on the left only.",
+      "reviewer": "site-review-F8AzKDUDOMTz9DnB7GpfGBYL-NVcWKRgoU-ePXYYRzk",
+      "scope": "Conjecture 10.12 is a single all-length cardinality equality and is left open in Egge’s fixed version. The reported finite verification, the right-hand ascent sequence bijection and its counting sequence are contextual results.",
+      "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, printed p. 37: “Conjecture 10.12. For all n ≥ 0, |Fₙ(1243, 3124)| = |Sₙ(231, 4123)|.” Definitions are in §1, pp. 1 and 3. The mathematical notation is transcribed into plain text."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own occurrence, Fishburn test and avoidance classes. It uses List.Perm, List.range', List.Sublist, List.getD and Set.ncard. The external count and later Lean result are background for the conjecture.",
+    "domains": "Natural lengths including 0, lists of natural entries permuting 1 through n, four fixed normalized rank lists, zero-based natural indices, and finite sets of such lists.",
+    "nonvacuity": "For every n, the increasing word is a permutation, has no forbidden Fishburn triple, and avoids all four non-increasing patterns since each has a descent. Both classes are finite subsets of the permutations of the range.",
+    "preparer": "site-publication-79ad73545fe926c971b87a13d2e9dd5ca9fe3081",
+    "reviewer": "site-review-F8AzKDUDOMTz9DnB7GpfGBYL-NVcWKRgoU-ePXYYRzk",
+    "source_sha256": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d",
+    "target_digest": "be06a8e4a29bdd662f7b7b027b27cf6802e4d6ed1b6767af86cea68db977a05c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "§10, Conjecture 10.12 and the following paragraph, p. 37. Definitions in §1, pp. 1–3.",
+    "path": "README.md",
+    "prior_credit": "Egge posed the equality in 2022 and reports checking it for $n≤15$. Baxter and Pudwell (2015), Proposition 14, identified the right-hand class with ascent sequences avoiding $101$ and $120$ via isomorphic generating trees. The size sequence is OEIS A116703 for positive lengths. Gil and Weiner (2019) counted the individual Fishburn classes avoiding $1243$ or $3124$ by Catalan numbers. TrureTuring proved the full cardinality equality in the cited Lean declaration FishburnTenTwelve.result.\n\nEgge 于 2022 年提出此等式，并报告已核验 $n≤15$。Baxter 与 Pudwell（2015）的命题 14 通过生成树同构，将右侧的经典置换类与同时避免 $101$ 和 $120$ 的上升序列类联系起来。正长度的计数为 OEIS A116703。Gil 与 Weiner（2019）证明分别避免 $1243$ 或 $3124$ 的两个单模式 Fishburn 置换类由 Catalan 数计数。TrureTuring 在所引 Lean 声明 FishburnTenTwelve.result 中证明了完整的基数等式。",
+    "revision": "79ad73545fe926c971b87a13d2e9dd5ca9fe3081",
+    "sha256": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d"
+  },
+  "source_digest": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d",
+  "sources": {
+    "README.md": {
+      "sha256": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Choose increasing values for the ranks, and find them as a subsequence\n    in the order of the classical pattern. -/\ndef EggeFishburnTenTwelve.occurs (pattern word : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ word) ∧\n    (pattern.map value).Sublist word\n\n/-- The forbidden Fishburn triple has adjacent first and second positions\n    and consecutive first and last values. Positions are zero-based. -/\ndef EggeFishburnTenTwelve.isFishburn (word : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < word.length →\n    ¬ (word.getD i 0 = word.getD j 0 + 1 ∧\n      word.getD j 0 + 1 < word.getD (i + 1) 0)\n\n/-- Permutations of 1 through n that avoid every listed classical pattern. -/\ndef EggeFishburnTenTwelve.classicalAvoiders\n    (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ ∀ pattern ∈ patterns, ¬ occurs pattern word}\n\n/-- Fishburn permutations of 1 through n that avoid every listed classical pattern. -/\ndef EggeFishburnTenTwelve.fishburnAvoiders\n    (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {word | word.Perm (List.range' 1 n) ∧ isFishburn word ∧\n    ∀ pattern ∈ patterns, ¬ occurs pattern word}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.12. Length zero is included. -/\ndef wishpool_target_prop : Prop :=\n  open EggeFishburnTenTwelve in\n  ∀ n : ℕ,\n    (fishburnAvoiders n [[1, 2, 4, 3], [3, 1, 2, 4]]).ncard =\n      (classicalAvoiders n [[2, 3, 1], [4, 1, 2, 3]]).ncard\n",
+    "state": "preparing",
+    "target_digest": "be06a8e4a29bdd662f7b7b027b27cf6802e4d6ed1b6767af86cea68db977a05c"
+  },
+  "target_id": "proposition"
+}
