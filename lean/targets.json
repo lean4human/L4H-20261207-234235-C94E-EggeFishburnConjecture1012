@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-234235-C94E-EggeFishburnConjecture1012",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation of length $n$ lists $1,\\ldots,n$ exactly once each. It contains a classical pattern if it has a subsequence of the same length and relative order. It avoids the pattern if it contains no such subsequence. A permutation $\\pi$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ such that $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nLet $F_n(1243,3124)$ be the set of Fishburn permutations of length $n$ avoiding both $1243$ and $3124$. Let $S_n(231,4123)$ be the set of all permutations of length $n$ avoiding both $231$ and $4123$.\n\nFor every integer $n\\ge0$, Egge conjectures that\n$$|F_n(1243,3124)|=|S_n(231,4123)|.$$",
+          "title": "Egge’s Conjecture 10.12 on Fishburn permutations avoiding 1243 and 3124",
+          "value": "The equality enumerates a Fishburn class with two classical restrictions by a classical permutation class whose generating tree and counting series are known."
+        },
+        "zh": {
+          "statement": "长为 $n$ 的置换是 $1,\\ldots,n$ 各出现一次的排列。若置换存在一个与某经典模式等长且相对大小次序相同的子序列，则包含该模式。若不存在这样的子序列，则避免该模式。若不存在满足 $1\\le i<i+1<j\\le n$ 且 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标 $i,j$，则 $\\pi$ 是 Fishburn 置换。\n\n记 $F_n(1243,3124)$ 为同时避免 $1243$ 和 $3124$ 的长为 $n$ 的 Fishburn 置换集合。记 $S_n(231,4123)$ 为同时避免 $231$ 和 $4123$ 的所有长为 $n$ 的置换集合。\n\nEgge 猜想对每个整数 $n\\ge0$ 都有\n$$|F_n(1243,3124)|=|S_n(231,4123)|.$$",
+          "title": "Egge 猜想 10.12：避免 1243 和 3124 的 Fishburn 置换",
+          "value": "该等式用已有生成树和计数级数的经典置换类，为同时避免两个经典模式的 Fishburn 置换类给出计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.12 and the following paragraph, p. 37. Definitions in §1, pp. 1–3.",
+        "path": "README.md",
+        "prior_credit": "Egge posed the equality in 2022 and reports checking it for $n≤15$. Baxter and Pudwell (2015), Proposition 14, identified the right-hand class with ascent sequences avoiding $101$ and $120$ via isomorphic generating trees. The size sequence is OEIS A116703 for positive lengths. Gil and Weiner (2019) counted the individual Fishburn classes avoiding $1243$ or $3124$ by Catalan numbers. TrureTuring proved the full cardinality equality in the cited Lean declaration FishburnTenTwelve.result.\n\nEgge 于 2022 年提出此等式，并报告已核验 $n≤15$。Baxter 与 Pudwell（2015）的命题 14 通过生成树同构，将右侧的经典置换类与同时避免 $101$ 和 $120$ 的上升序列类联系起来。正长度的计数为 OEIS A116703。Gil 与 Weiner（2019）证明分别避免 $1243$ 或 $3124$ 的两个单模式 Fishburn 置换类由 Catalan 数计数。TrureTuring 在所引 Lean 声明 FishburnTenTwelve.result 中证明了完整的基数等式。",
+        "revision": "79ad73545fe926c971b87a13d2e9dd5ca9fe3081",
+        "sha256": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d"
+      },
+      "state": "preparing",
+      "target_digest": "be06a8e4a29bdd662f7b7b027b27cf6802e4d6ed1b6767af86cea68db977a05c"
+    }
+  }
 }
