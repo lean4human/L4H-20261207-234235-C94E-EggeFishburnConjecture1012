@@ -24,6 +24,30 @@
           "value": "该等式用已有生成树和计数级数的经典置换类，为同时避免两个经典模式的 Fishburn 置换类给出计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero both classes are {[]} with cardinality 1. The Fishburn index bounds exclude triples for lengths below 3. Classical pattern occurrence is impossible below its length (3 or 4 here).",
+        "correspondence": {
+          "conclusion": "For every n the finite cardinalities of the classes for 1243 and 3124 on the Fishburn side and 231 and 4123 on the classical side are equal.",
+          "correspondence": "Each attached excerpt quotes the frozen README.md manuscript exactly and is paired with a contiguous fragment of Target.lean. The audit compares the frozen wording with the published conjecture and definitions.",
+          "definitions": "List.Perm (List.range' 1 n) is the one-line permutation domain. For each actual pattern, a strictly increasing assignment of all its ranks followed by List.Sublist is equivalent to the relative-order subsequence criterion. The Fishburn predicate encodes the adjacent positions and consecutive values with bounded zero-based indices. Sₙ and Fₙ are the two avoidance sets.",
+          "hypotheses": "The length ranges over all naturals. The two list membership predicates enforce every classical exclusion, with the Fishburn predicate required on the left only.",
+          "reviewer": "site-review-F8AzKDUDOMTz9DnB7GpfGBYL-NVcWKRgoU-ePXYYRzk",
+          "scope": "Conjecture 10.12 is a single all-length cardinality equality and is left open in Egge’s fixed version. The reported finite verification, the right-hand ascent sequence bijection and its counting sequence are contextual results.",
+          "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, printed p. 37: “Conjecture 10.12. For all n ≥ 0, |Fₙ(1243, 3124)| = |Sₙ(231, 4123)|.” Definitions are in §1, pp. 1 and 3. The mathematical notation is transcribed into plain text."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own occurrence, Fishburn test and avoidance classes. It uses List.Perm, List.range', List.Sublist, List.getD and Set.ncard. The external count and later Lean result are background for the conjecture.",
+        "domains": "Natural lengths including 0, lists of natural entries permuting 1 through n, four fixed normalized rank lists, zero-based natural indices, and finite sets of such lists.",
+        "evidence": {
+          "audit_sha256": "c5ed7427f102a2f7d6b263526855338a42801f955e3a79cda0474cc40d8a339e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dc5c0854505c215857c48fb855ff3246b3ed8712e7c9213a24a12064fd03fd0"
+        },
+        "nonvacuity": "For every n, the increasing word is a permutation, has no forbidden Fishburn triple, and avoids all four non-increasing patterns since each has a descent. Both classes are finite subsets of the permutations of the range.",
+        "preparer": "site-publication-79ad73545fe926c971b87a13d2e9dd5ca9fe3081",
+        "reviewer": "site-review-F8AzKDUDOMTz9DnB7GpfGBYL-NVcWKRgoU-ePXYYRzk",
+        "source_sha256": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d",
+        "target_digest": "be06a8e4a29bdd662f7b7b027b27cf6802e4d6ed1b6767af86cea68db977a05c"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "79ad73545fe926c971b87a13d2e9dd5ca9fe3081",
         "sha256": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be06a8e4a29bdd662f7b7b027b27cf6802e4d6ed1b6767af86cea68db977a05c"
     }
   }

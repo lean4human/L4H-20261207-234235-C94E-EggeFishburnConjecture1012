@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the range is empty and List.Perm forces word = [].",
+      "clause": "permutation-domain",
+      "conclusion": "The common counting domain is the set of one-line permutations on {1,…,n}.",
+      "definitions": "List.range' 1 n lists the n successive naturals starting at 1. List.Perm preserves multiplicities, so each of 1 through n occurs exactly once, length is n, and zero is excluded as an entry.",
+      "dependencies": "Mathlib List.range' and List.Perm. The same membership test appears at Target.lean lines 22 and 27.",
+      "hypotheses": "Word membership requires the permutation test in both class definitions. This is a membership condition under the cardinalities.",
+      "nonvacuity": "At each n the increasing range is a permutation of itself.",
+      "quantifiers": "For each natural length n, membership is tested on every word : List ℕ.",
+      "scope_and_credit": "Egge §1 uses permutations in one-line notation and classes indexed by length. The frozen manuscript spells out the conventional domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No three- or four-entry pattern can occur in a shorter word. In particular none occurs in [].",
+      "clause": "classical-occurrence",
+      "conclusion": "The mapped pattern is a subsequence of the word in pattern order. Conversely, any occurrence defines value r as the entry of rank r in that subsequence, extended arbitrarily off the used ranks. Avoidance is the negation of this existence.",
+      "definitions": "Egge §1, p. 3: “In general, we say a sequence α of nonnegative integers contains a sequence β whenever α has a subsequence with the same length and relative order as β. We say α avoids β whenever α does not contain β.” The maximum ranks are 4, 4, 3, 4 and every rank from 1 to that maximum occurs once in each actual pattern.",
+      "dependencies": "List.foldr max 0 computes the maximum rank, List.map substitutes the values, and List.Sublist preserves positions and allows gaps.",
+      "hypotheses": "Each of the four patterns is a permutation in rank notation. Successive inequalities imply strict order of all ranks by transitivity. The membership conjunct follows from Sublist because each rank is used.",
+      "nonvacuity": "The word [2,3,1] contains [2,3,1] with the identity rank assignment, while [1,2,3] avoids it.",
+      "quantifiers": "An occurrence has an existential value function. Its two bounded universal obligations range over consecutive ranks 1 ≤ r < ranks and all ranks 1 ≤ r ≤ ranks, respectively.",
+      "scope_and_credit": "Egge §1 supplies the relative-order criterion. The correspondence concerns the four complete rank lists used by Conjecture 10.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition holds automatically at lengths 0, 1 and 2, which have no triple of the required index shape.",
+      "clause": "fishburn-condition",
+      "conclusion": "There is no triple with adjacent first and second positions, consecutive values at first and last, and the second value larger than the first. This is the avoidance of the paper’s bivincular (231,{1},{1}).",
+      "definitions": "Egge §1, p. 1: “A Fishburn permutation is a permutation π, written in one-line notation, with no subsequence πⱼ, πⱼ₊₁, πₖ for which j + 1 < k, πⱼ = πₖ + 1, and πⱼ₊₁ > πⱼ.” Lean i and j are the one-based j and k decreased by one.",
+      "dependencies": "List.getD and length on lists indexed from zero, and natural comparison and addition.",
+      "hypotheses": "The second position is i+1. The two bounds imply valid positions for all three lookups, so getD’s default is never used. Substitution in the first equality makes the strict inequality exactly word[i+1] > word[i].",
+      "nonvacuity": "The increasing word is Fishburn since its earlier entry is smaller than its later entry. The paper’s 35142 example has the forbidden triple 3, 5, 2.",
+      "quantifiers": "For every pair i j of natural indices with i + 1 < j < word.length, forbid the displayed conjunction.",
+      "scope_and_credit": "The Fishburn predicate matches the elementary condition in Egge §1, p. 1 and is used for the left class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sole member is []; pattern length excludes occurrences. At n = 3 only the first listed pattern can occur.",
+      "clause": "classical-class",
+      "conclusion": "classicalAvoiders at those two rank lists is exactly the right-hand set Sₙ(231,4123).",
+      "definitions": "Egge §1, p. 3 defines Sₙ(σ₁,…,σₖ) as permutations of length n which avoid each σ₁,…,σₖ. The target instantiates Sₙ with [2,3,1] and [4,1,2,3].",
+      "dependencies": "List.Perm, List.range', the checked occurrence predicate and Set comprehension.",
+      "hypotheses": "Require permutation membership and absence of each classical occurrence. There is no Fishburn conjunct in this class.",
+      "nonvacuity": "The increasing word belongs for every n because each forbidden pattern contains a descent.",
+      "quantifiers": "For each n, for each word of length n passing List.Perm, require avoidance for every pattern in the two-element list.",
+      "scope_and_credit": "Egge §1 gives the class notation. Egge credits Baxter and Pudwell, Proposition 14, with the right-hand class’s bijection to ascent sequences avoiding 101 and 120.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sole member is []; both the Fishburn and avoidance conditions hold. Below length 4 both classical exclusions are automatic.",
+      "clause": "fishburn-class",
+      "conclusion": "fishburnAvoiders at those rank lists is exactly the left-hand set Fₙ(1243,3124).",
+      "definitions": "Egge §1, p. 3 defines Fₙ(σ₁,…,σₖ) as Fishburn permutations of length n which avoid each σ₁,…,σₖ. The target instantiates Fₙ with [1,2,4,3] and [3,1,2,4].",
+      "dependencies": "List.Perm, List.range', the checked Fishburn and occurrence predicates and Set comprehension.",
+      "hypotheses": "Membership is the conjunction of the permutation test, the checked Fishburn condition, and the absence of each listed classical pattern.",
+      "nonvacuity": "The increasing word belongs for every n by the index order and the descents in both forbidden patterns.",
+      "quantifiers": "For each n, for every word in the permutation domain, test the Fishburn predicate and avoidance for each pattern in the two-element list.",
+      "scope_and_credit": "Egge §1 gives the notation. The single-pattern Catalan counts of Gil and Weiner concern separate restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both sets are the singleton {[]} and have cardinality 1. All positive lengths remain universally quantified.",
+      "clause": "cardinality-equality",
+      "conclusion": "The entire conclusion is one equality, with Fₙ(1243,3124) on the left and Sₙ(231,4123) on the right.",
+      "definitions": "Both avoidance sets are finite subsets of the finite set of reorderings of List.range' 1 n, so Set.ncard computes ordinary cardinality.",
+      "dependencies": "The two locally defined classes and Mathlib Set.ncard. The target file imports Mathlib.",
+      "hypotheses": "There are no additional hypotheses on n. Egge’s following paragraph reports a check through n = 15, which is evidence about the conjecture.",
+      "nonvacuity": "The domain contains zero and every successor. Each class contains the increasing permutation and is finite, so the equality compares actual positive counts.",
+      "quantifiers": "The sole outer quantifier is ∀ n : ℕ, accounting for every integer n ≥ 0.",
+      "scope_and_credit": "Egge §10, p. 37: “Conjecture 10.12. For all n ≥ 0, |Fₙ(1243, 3124)| = |Sₙ(231, 4123)|.” This is the full conjecture in arXiv:2208.01484v1. The later TrureTuring Lean theorem is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9dc5c0854505c215857c48fb855ff3246b3ed8712e7c9213a24a12064fd03fd0",
+  "repository": "lean4human/L4H-20261207-234235-C94E-EggeFishburnConjecture1012",
+  "reviewer_operation": "site-review-F8AzKDUDOMTz9DnB7GpfGBYL-NVcWKRgoU-ePXYYRzk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Egge’s fixed v1, §10, p. 37 states “Conjecture 10.12. For all n ≥ 0, |Fₙ(1243, 3124)| = |Sₙ(231, 4123)|.” Its complete content is a universal quantifier and one equality, using definitions from §1. The frozen manuscript gives these definitions and the full equation. The paper’s adjacent verification through 15, the Baxter–Pudwell right-hand bijection and A116703 supply context. The audit accounts for the one-line permutation domain, classical containment and its negation, the Fishburn restriction, both pattern lists, finiteness for ncard and the n = 0 case.",
+  "source_digest": "1bb1916400cd52171d620dbc43b9241f79bc7abc84298a0dc4c0559269087d7d",
+  "target_id": "proposition"
+}
